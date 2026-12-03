@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>イベントスタッフ給与計算</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    padding:20px;
+    background:#0f172a;
+    color:#f8fafc;
+    font-family:sans-serif;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+    background:#111827;
+    border:1px solid #374151;
+    border-radius:16px;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    margin-top:0;
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+input,select{
+    width:100%;
+    padding:12px;
+    background:#1f2937;
+    border:1px solid #374151;
+    border-radius:10px;
+    color:white;
+    font-size:16px;
+}
+
+.time-row{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.time-row select{
+    flex:1;
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    padding:14px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+}
+
+.result{
+    margin-top:20px;
+    background:#020617;
+    border:1px solid #334155;
+    border-radius:10px;
+    padding:15px;
+    white-space:pre-wrap;
+    line-height:1.6;
+}
+
+.total{
+    color:#22c55e;
+    font-size:22px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💰 給与計算</h1>
+
+<label>時給</label>
+<input id="rate" type="number" value="1200">
+
+<label>開始時刻</label>
+<div class="time-row">
+    <select id="startHour"></select>
+    <span>:</span>
+    <select id="startMinute">
+        <option value="0">00</option>
+        <option value="15">15</option>
+        <option value="30">30</option>
+        <option value="45">45</option>
+    </select>
+</div>
+
+<label>終了時刻</label>
+<div class="time-row">
+    <select id="endHour"></select>
+    <span>:</span>
+    <select id="endMinute">
+        <option value="0">00</option>
+        <option value="15">15</option>
+        <option value="30">30</option>
+        <option value="45">45</option>
+    </select>
+</div>
+
+<button onclick="calculateSalary()">
+計算する
+</button>
+
+<div id="result" class="result">
+計算結果がここに表示されます
+</div>
+
+</div>
+
+<script>
+
+const startHour = document.getElementById("startHour");
+const endHour = document.getElementById("endHour");
+
+for(let i=0;i<=48;i++){
+    startHour.add(new Option(i,i));
+    endHour.add(new Option(i,i));
+}
+
+startHour.value = 18;
+endHour.value = 31;
+
+function calculateSalary(){
+
+    const rate = Number(document.getElementById("rate").value);
+
+    const start =
+        Number(startHour.value) * 60 +
+        Number(document.getElementById("startMinute").value);
+
+    const end =
+        Number(endHour.value) * 60 +
+        Number(document.getElementById("endMinute").value);
+
+    if(rate <= 0){
+        document.getElementById("result").innerHTML =
+            "時給を入力してください";
+        return;
+    }
+
+    if(end <= start){
+        document.getElementById("result").innerHTML =
+            "終了時刻は開始時刻より後にしてください";
+        return;
+    }
+
+    let normalHours = 0;
+    let nightHours = 0;
+    let overtimeHours = 0;
+    let nightOvertimeHours = 0;
+
+    let normalPay = 0;
+    let nightPay = 0;
+    let overtimePay = 0;
+    let nightOvertimePay = 0;
+
+    for(let t=start;t<end;t+=15){
+
+        const workedHours = (t-start)/60;
+        const unit = 0.25;
+
+        const clock = t % 1440;
+
+        const isNight =
+            clock >= 1320 ||
+            clock < 300;
+
+        const isOvertime =
+            workedHours >= 9;
+
+        if(isNight && isOvertime){
+
+            nightOvertimeHours += unit;
+            nightOvertimePay += rate * 1.5 * unit;
+
+        }
+        else if(isNight){
+
+            nightHours += unit;
+            nightPay += rate * 1.25 * unit;
+
+        }
+        else if(isOvertime){
+
+            overtimeHours += unit;
+            overtimePay += rate * 1.25 * unit;
+
+        }
+        else{
+
+            normalHours += unit;
+            normalPay += rate * unit;
+
+        }
+    }
+
+    const total =
+        normalPay +
+        nightPay +
+        overtimePay +
+        nightOvertimePay;
+
+    document.getElementById("result").innerHTML = `
+勤務時間：${((end-start)/60).toFixed(2)}時間
+
+【内訳】
+
+通常勤務
+${normalHours.toFixed(2)}時間
+= ${Math.round(normalPay).toLocaleString()}円
+
+深夜勤務（+25%）
+${nightHours.toFixed(2)}時間
+= ${Math.round(nightPay).toLocaleString()}円
+
+残業勤務（+25%）
+${overtimeHours.toFixed(2)}時間
+= ${Math.round(overtimePay).toLocaleString()}円
+
+深夜残業（+50%）
+${nightOvertimeHours.toFixed(2)}時間
+= ${Math.round(nightOvertimePay).toLocaleString()}円
+
+<hr>
+
+<div class="total">
+合計：${Math.round(total).toLocaleString()}円
+</div>
+`;
+}
+</script>
+
+</body>
+</html>
