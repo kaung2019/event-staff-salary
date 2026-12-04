@@ -145,6 +145,10 @@ button{
 計算結果がここに表示されます
 </div>
 
+<div id="history" class="result">
+勤務履歴がここに表示されます
+</div>
+
 </div>
 
 <script>
@@ -313,8 +317,32 @@ function saveWork(){
         JSON.stringify(works)
     );
 
+showHistory();
+
     alert("保存しました");
 }
+
+function showHistory(){
+
+    const works =
+        JSON.parse(localStorage.getItem("works") || "[]");
+
+    let html = "";
+
+    for(const work of works){
+
+        html += `
+${work.date}
+<br>
+${work.total}
+<hr>
+`;
+    }
+
+    document.getElementById("history").innerHTML =
+        html || "勤務履歴なし";
+}
+
 
 </script>
 
