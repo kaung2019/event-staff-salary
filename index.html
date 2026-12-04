@@ -307,11 +307,24 @@ function saveWork(){
     const works =
         JSON.parse(localStorage.getItem("works") || "[]");
 
+    const existingIndex =
+    works.findIndex(work => work.date === workDate);
+
+if(existingIndex >= 0){
+
+    works[existingIndex] = {
+        date: workDate,
+        total: total
+    };
+
+}else{
+
     works.push({
         date: workDate,
         total: total
     });
 
+}
     localStorage.setItem(
         "works",
         JSON.stringify(works)
