@@ -218,13 +218,18 @@ function calculateSalary(){
 
         }
     }
+const transport =
+    Number(document.getElementById("transport").value) || 0;
 
-    const total =
-        normalPay +
-        nightPay +
-        overtimePay +
-        nightOvertimePay;
-
+const lunch =
+    document.getElementById("lunch").checked ? 800 : 0;
+   const total =
+    normalPay +
+    nightPay +
+    overtimePay +
+    nightOvertimePay +
+    transport +2:35 2026/12/05
+    lunch;
     document.getElementById("result").innerHTML = `
 勤務時間：${((end-start)/60).toFixed(2)}時間
 
@@ -247,6 +252,12 @@ ${nightOvertimeHours.toFixed(2)}時間
 = ${Math.round(nightOvertimePay).toLocaleString()}円
 
 <hr>
+
+交通費
+${transport.toLocaleString()}円
+
+弁当代
+${lunch.toLocaleString()}円
 
 <div class="total">
 合計：${Math.round(total).toLocaleString()}円
