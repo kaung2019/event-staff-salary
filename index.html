@@ -168,8 +168,8 @@ document.getElementById("workDate").value =
     `${yyyy}-${mm}-${dd}`;
 
 
-function calculateSalary(){
 
+function calculateSalary(){
     const rate = Number(document.getElementById("rate").value);
 
     const start =
@@ -286,6 +286,15 @@ ${lunch.toLocaleString()}円
 合計：${Math.round(total).toLocaleString()}円
 </div>
 `;
+}
+
+function saveWork(){
+
+    const workDate =
+        document.getElementById("workDate").value;
+
+    alert("保存テスト\n" + workDate);
+
 }
 </script>
 
