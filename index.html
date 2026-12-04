@@ -297,9 +297,25 @@ function saveWork(){
     const workDate =
         document.getElementById("workDate").value;
 
-    alert("保存テスト\n" + workDate);
+    const total =
+        document.querySelector(".total")?.innerText || "";
 
+    const works =
+        JSON.parse(localStorage.getItem("works") || "[]");
+
+    works.push({
+        date: workDate,
+        total: total
+    });
+
+    localStorage.setItem(
+        "works",
+        JSON.stringify(works)
+    );
+
+    alert("保存しました");
 }
+
 </script>
 
 </body>
