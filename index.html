@@ -343,19 +343,21 @@ function showHistory(){
     let html = "";
 
     for(const work of works){
-    html += `
-      ${work.date}
-      <br>
-      ${work.total}
-     <br>
-     <button onclick="deleteWork('${work.date}')">
-     削除
-     </button>
-     <hr>
-     `;
-            }
-document.getElementById("history").innerHTML =
-    html || "勤務履歴なし";
+
+        html += `
+${work.date}
+<br>
+${work.total}
+<br>
+<button onclick="deleteWork('${work.date}')">
+削除
+</button>
+<hr>
+`;
+    }
+
+    document.getElementById("history").innerHTML =
+        html || "勤務履歴なし";
 
 }
 
