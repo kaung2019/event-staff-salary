@@ -343,15 +343,33 @@ function showHistory(){
     let html = "";
 
     for(const work of works){
+    html += `
+      ${work.date}
+      <br>
+      ${work.total}
+     <br>
+     <button onclick="deleteWork('${work.date}')">
+     削除
+     </button>
+     <hr>
+     `;
+            }
+function deleteWork(workDate){
 
-        html += `
-${work.date}
-<br>
-${work.total}
-<hr>
-`;
-    }
+    let works =
+        JSON.parse(localStorage.getItem("works") || "[]");
 
+    works =
+        works.filter(work => work.date !== workDate);
+
+    localStorage.setItem(
+        "works",
+        JSON.stringify(works)
+    );
+
+    showHistory();
+
+}
     document.getElementById("history").innerHTML =
         html || "勤務履歴なし";
 }
