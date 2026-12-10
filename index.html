@@ -310,16 +310,14 @@ function saveWork(){
     const workTime =
        `${startHour.value}:${document.getElementById("startMinute").value.padStart(2,"0")}～${endHour.value}:${document.getElementById("endMinute").value.padStart(2,"0")}`;
    
-    const workHours =
-       ((end - start) / 60).toFixed(2);
-
+    
     const venue =
        document.getElementById("venue").value;
     
    const total =
         document.querySelector(".total")?.innerText || "";
 
-    const works =
+   const works =
         JSON.parse(localStorage.getItem("works") || "[]");
 
     const existingIndex =
