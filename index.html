@@ -311,7 +311,18 @@ function saveWork(){
        `${startHour.value}:${document.getElementById("startMinute").value.padStart(2,"0")}～${endHour.value}:${document.getElementById("endMinute").value.padStart(2,"0")}`;
    
     
-    const venue =
+   const start =
+    Number(startHour.value) * 60 +
+    Number(document.getElementById("startMinute").value);
+
+   const end =
+    Number(endHour.value) * 60 +
+    Number(document.getElementById("endMinute").value);
+
+    const workHours =
+       ((end - start) / 60).toFixed(2);
+  
+   const venue =
        document.getElementById("venue").value;
     
    const total =
