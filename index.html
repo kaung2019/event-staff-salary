@@ -319,17 +319,23 @@ function saveWork(){
     Number(endHour.value) * 60 +
     Number(document.getElementById("endMinute").value);
 
-    const workHours =
+   const workHours =
        ((end - start) / 60).toFixed(2);
   
+   const transport =
+    Number(document.getElementById("transport").value) || 0;
+
+   const lunch =
+       document.getElementById("lunch").checked ? 800 : 0;
+   
    const venue =
        document.getElementById("venue").value;
     
    const total =
-        document.querySelector(".total")?.innerText || "";
+       document.querySelector(".total")?.innerText || "";
 
    const works =
-        JSON.parse(localStorage.getItem("works") || "[]");
+       JSON.parse(localStorage.getItem("works") || "[]");
 
     const existingIndex =
     works.findIndex(work => work.date === workDate);
@@ -341,6 +347,8 @@ if(existingIndex >= 0){
         venue: venue,
         workTime: workTime,
         workHours: workHours,
+        transport: transport,
+        lunch: lunch,
         total: total
     };
 
@@ -351,6 +359,8 @@ if(existingIndex >= 0){
         venue: venue,
         workTime: workTime,
         workHours: workHours,
+        transport: transport,
+        lunch: lunch,
         total: total
     });
 
@@ -383,9 +393,13 @@ function showHistory(){
   <br>
    勤務時間：${work.workHours}時間
   <br>
-   ${work.total}
+  交通費：${work.transport}円
+ <br>
+  弁当代：${work.lunch}円
+ <br>
+  ${work.total}
   <br>
-   <button onclick="deleteWork('${work.date}')">
+ <button onclick="deleteWork('${work.date}')">
    削除
    </button>
    <hr>
