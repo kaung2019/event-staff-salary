@@ -307,7 +307,10 @@ function saveWork(){
     const workDate =
         document.getElementById("workDate").value;
 
-    const total =
+    const venue =
+    document.getElementById("venue").value;
+    
+   const total =
         document.querySelector(".total")?.innerText || "";
 
     const works =
@@ -350,17 +353,19 @@ function showHistory(){
 
     for(const work of works){
 
-        html += `
-${work.date}
-<br>
-${work.total}
-<br>
-<button onclick="deleteWork('${work.date}')">
-削除
-</button>
-<hr>
-`;
-    }
+       html += `
+    ${work.date}
+   <br>
+   ${work.venue}
+   <br>
+   ${work.total}
+   <br>
+   <button onclick="deleteWork('${work.date}')">
+   削除
+   </button>
+   <hr>
+   `;      
+}
 
     document.getElementById("history").innerHTML =
         html || "勤務履歴なし";
