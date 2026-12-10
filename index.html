@@ -260,14 +260,21 @@ const transport =
 
 const lunch =
     document.getElementById("lunch").checked ? 800 : 0;
-   const total =
+const salaryTotal =
     normalPay +
     nightPay +
     overtimePay +
-    nightOvertimePay +
+    nightOvertimePay;
+
+const guaranteedSalary =
+    Math.max(salaryTotal, 5000);
+
+const total =
+    guaranteedSalary +
     transport +
     lunch;
-    document.getElementById("result").innerHTML = `
+    
+document.getElementById("result").innerHTML = `
 勤務時間：${((end-start)/60).toFixed(2)}時間
 
 【内訳】
