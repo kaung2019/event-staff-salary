@@ -354,7 +354,15 @@ function showHistory(){
      <hr>
      `;
             }
+
 function deleteWork(workDate){
+
+    const ok =
+        confirm(workDate + " の記録を削除しますか？");
+
+    if(!ok){
+        return;
+    }
 
     let works =
         JSON.parse(localStorage.getItem("works") || "[]");
@@ -370,6 +378,7 @@ function deleteWork(workDate){
     showHistory();
 
 }
+
     document.getElementById("history").innerHTML =
         html || "勤務履歴なし";
 }
