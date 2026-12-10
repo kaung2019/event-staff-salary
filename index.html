@@ -306,9 +306,12 @@ function saveWork(){
 
     const workDate =
         document.getElementById("workDate").value;
-
+    
+    const workTime =
+       `${startHour.value}:${document.getElementById("startMinute").value.padStart(2,"0")}～${endHour.value}:${document.getElementById("endMinute").value.padStart(2,"0")}`;
+   
     const venue =
-    document.getElementById("venue").value;
+       document.getElementById("venue").value;
     
    const total =
         document.querySelector(".total")?.innerText || "";
@@ -323,6 +326,8 @@ if(existingIndex >= 0){
 
     works[existingIndex] = {
         date: workDate,
+        venue: venue,
+        workTime: workTime,
         total: total
     };
 
@@ -331,6 +336,7 @@ if(existingIndex >= 0){
     works.push({
         date: workDate,
         venue: venue,
+        workTime: workTime,
         total: total
     });
 
@@ -358,9 +364,11 @@ function showHistory(){
     ${work.date}
    <br>
    ${work.venue}
-   <br>
+  <br>
+   ${work.workTime}
+  <br>
    ${work.total}
-   <br>
+  <br>
    <button onclick="deleteWork('${work.date}')">
    削除
    </button>
