@@ -357,6 +357,14 @@ function saveWork(){
    const works =
        JSON.parse(localStorage.getItem("works") || "[]");
 
+   const currentMonth =
+       new Date().toISOString().slice(0, 7);
+
+   const monthlyWorks =
+       works.filter(
+          work =>
+            work.date.startsWith(currentMonth)
+    );
     const existingIndex =
     works.findIndex(work => work.date === workDate);
 
@@ -400,12 +408,12 @@ function showHistory(){
     const works =
         JSON.parse(localStorage.getItem("works") || "[]");
 
-const workCount =
-    works.length;
+    const workCount =
+        monthlyWorks.length;
 
-const monthlyTotal =
-    works.reduce(
-        (sum, work) =>
+   const monthlyTotal =
+        monthlyWorks.reduce(
+           (sum, work) =>
             sum +
             Number(
                 String(work.total)
@@ -415,7 +423,7 @@ const monthlyTotal =
     );
 
 let html = `
-📊 月間集計
+📊 ${currentMonth} 月集計 
 
 勤務回数
 ${workCount}回
