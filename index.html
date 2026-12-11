@@ -406,7 +406,11 @@ const workCount =
 const monthlyTotal =
     works.reduce(
         (sum, work) =>
-            sum + Number(work.total),
+            sum +
+            Number(
+                String(work.total)
+                    .replace(/[^\d]/g, "")
+            ),
         0
     );
 
