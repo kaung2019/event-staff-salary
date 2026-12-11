@@ -400,22 +400,6 @@ function showHistory(){
     const works =
         JSON.parse(localStorage.getItem("works") || "[]");
 
-    let html = `
-📊 月間集計
-
-<br>
-
-勤務回数
-${workCount}回
-
-<br><br>
-
-月給合計
-${monthlyTotal.toLocaleString()}円
-
-<hr>
-`;
-
 const workCount =
     works.length;
 
@@ -425,6 +409,18 @@ const monthlyTotal =
             sum + Number(work.total),
         0
     );
+
+let html = `
+📊 月間集計
+
+勤務回数
+${workCount}回
+
+月給合計
+${monthlyTotal.toLocaleString()}円
+
+<hr>
+`;
     
 for(const work of works){
 
