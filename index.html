@@ -151,6 +151,13 @@ button{
 計算結果がここに表示されます
 </div>
 
+<label>集計月</label>
+
+<input
+    id="targetMonth"
+    type="month"
+    onchange="showHistory()">
+
 <div id="history" class="result">
 勤務履歴がここに表示されます
 </div>
@@ -181,7 +188,8 @@ const dd = String(today.getDate()).padStart(2, "0");
 document.getElementById("workDate").value =
     `${yyyy}-${mm}-${dd}`;
 
-
+document.getElementById("targetMonth").value =
+    new Date().toISOString().slice(0, 7);
 
 function calculateSalary(){
     const rate = Number(document.getElementById("rate").value);
@@ -357,14 +365,7 @@ function saveWork(){
    const works =
        JSON.parse(localStorage.getItem("works") || "[]");
 
-   const currentMonth =
-       new Date().toISOString().slice(0, 7);
-
-   const monthlyWorks =
-       works.filter(
-          work =>
-            work.date.startsWith(currentMonth)
-    );
+  
     const existingIndex =
     works.findIndex(work => work.date === workDate);
 
@@ -407,7 +408,16 @@ function showHistory(){
 
     const works =
         JSON.parse(localStorage.getItem("works") || "[]");
+ 
+   const currentMonth =
+    document.getElementById("targetMonth").value;
 
+   const monthlyWorks =
+       works.filter(
+          work =>
+            work.date.startsWith(currentMonth)
+    );
+   
     const workCount =
         monthlyWorks.length;
 
