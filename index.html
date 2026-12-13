@@ -409,7 +409,12 @@ function showHistory(){
     const works =
         JSON.parse(localStorage.getItem("works") || "[]");
  
-   const currentMonth =
+        works.sort(
+             (a, b) =>
+              new Date(b.date) - new Date(a.date)
+    );
+   
+const currentMonth =
     document.getElementById("targetMonth").value;
 
    const monthlyWorks =
