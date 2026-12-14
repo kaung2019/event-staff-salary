@@ -452,25 +452,59 @@ ${monthlyTotal.toLocaleString()}円
 for(const work of works){
 
        html += `
-    ${work.date}
-   <br>
-   ${work.venue}
-  <br>
-   ${work.workTime}
-  <br>
-   勤務時間：${work.workHours}時間
-  <br>
-  交通費：${work.transport}円
- <br>
-  弁当代：${work.lunch}円
- <br>
-  ${work.total}
-  <br>
- <button onclick="deleteWork('${work.date}')">
-   削除
-   </button>
-   <hr>
-   `;      
+<details>
+
+<summary>
+${work.date}　
+${String(work.total).replace("合計：", "")}
+</summary>
+
+<br>
+
+現場名
+<br>
+${work.venue}
+
+<br><br>
+
+勤務時間帯
+<br>
+${work.workTime}
+
+<br><br>
+
+勤務時間
+<br>
+${work.workHours}時間
+
+<br><br>
+
+交通費
+<br>
+${work.transport}円
+
+<br><br>
+
+弁当代
+<br>
+${work.lunch}円
+
+<br><br>
+
+合計
+<br>
+${work.total}
+
+<br><br>
+
+<button onclick="deleteWork('${work.date}')">
+削除
+</button>
+
+</details>
+
+<hr>
+`;
 }
 
     document.getElementById("history").innerHTML =
